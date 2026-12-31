@@ -1,0 +1,17 @@
+# Results and downloads stay on your computer
+clip-reports/
+vs-spikes-*.csv
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Python, editors, system files
+__pycache__/
+.venv/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env

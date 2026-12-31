@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VS Chat Spike Tracker</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <h1>Chat Spike Tracker</h1>
+    <span id="status" class="status" role="status">Starting…</span>
+  </header>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="t-moments" aria-controls="moments" aria-selected="true">Moments</button>
+    <button role="tab" id="t-live" aria-controls="live" aria-selected="false" tabindex="-1">Live</button>
+    <button role="tab" id="t-stats" aria-controls="stats" aria-selected="false" tabindex="-1">Stats</button>
+    <button role="tab" id="t-settings" aria-controls="settings" aria-selected="false" tabindex="-1">Settings</button>
+  </nav>
+
+  <main>
+    <!-- MOMENTS -->
+    <section id="moments" role="tabpanel" aria-labelledby="t-moments">
+      <div id="setup" class="setup" hidden>
+        <div class="line"><h2>Get started</h2><button id="hideSetup" class="quiet">Hide</button></div>
+        <button class="step" id="stepWatch" data-go="g-watch"><i></i><span><b>Choose streams to watch</b><small>Open a stream, or add a streamer's name</small></span></button>
+        <button class="step" id="stepPhone" data-go="g-phone"><i></i><span><b>Get alerts on your phone</b><small>Optional, free, no account</small></span></button>
+        <button class="step" id="stepClip" data-go="g-clip"><i></i><span><b>Let it make Twitch clips</b><small>Optional, needs a Twitch app</small></span></button>
+      </div>
+      <div id="filters" class="chips" role="group" aria-label="Show">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="clipped" aria-pressed="false">With clip</button>
+        <button data-f="ask" aria-pressed="false" title="Chat asked for a clip">📎 Clip it</button>
+        <button data-f="funny" aria-pressed="false" title="Funny" aria-label="Funny">😂</button>
+        <button data-f="hype" aria-pressed="false" title="Hype" aria-label="Hype">🔥</button>
+        <button data-f="shock" aria-pressed="false" title="Shock" aria-label="Shock">😱</button>
+      </div>
+      <div id="list"></div>
+      <div id="listActions" class="actions">
+        <span id="count" class="muted"></span>
+        <button id="clear" class="quiet">Delete all</button>
+        <button id="csv">Export CSV</button>
+      </div>
+    </section>
+
+    <!-- LIVE -->
+    <section id="live" role="tabpanel" aria-labelledby="t-live" hidden>
+      <form id="addForm" class="add">
+        <label for="addName">Watch a Twitch streamer</label>
+        <div><input id="addName" type="text" placeholder="Name or twitch.tv link" autocomplete="off" spellcheck="false"><button class="main">Add</button></div>
+        <p id="addMsg" class="msg" role="status"></p>
+      </form>
+      <p id="liveHint" class="muted pad">The bar fills up as chat speeds up. Full bar = a moment is saved.</p>
+      <div id="liveList"></div>
+      <p id="topStatus" class="muted pad"></p>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" role="tabpanel" aria-labelledby="t-stats" hidden>
+      <dl class="numbers">
+        <div><dd id="sToday">0</dd><dt>moments today</dt></div>
+        <div><dd id="sTotal">0</dd><dt>saved in total</dt></div>
+        <div><dd id="sClips">0</dd><dt>clips made</dt></div>
+        <div><dd id="sHours">0</dd><dt>hours watched</dt></div>
+      </dl>
+      <p id="typeLine" class="muted pad"></p>
+      <h2 class="pad">Best streamers for moments</h2>
+      <div class="tablebox"><table><thead><tr><th>Streamer</th><th>Watched</th><th title="Messages per minute, average">Msg/min</th><th>Moments</th><th title="Moments per hour">Per hour</th></tr></thead><tbody id="chanTable"></tbody></table></div>
+      <h2 class="pad">When moments happen</h2>
+      <div class="hours" id="hours" role="img" aria-label="Moments by hour of the day"></div>
+      <div class="hlabels"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+      <div class="actions"><button id="resetStats" class="quiet">Reset stats</button><button id="reportNow">Send report to phone</button></div>
+      <p id="reportMsg" class="msg pad" role="status"></p>
+    </section>
+
+    <!-- SETTINGS (saved automatically) -->
+    <section id="settings" role="tabpanel" aria-labelledby="t-settings" hidden>
+      <details id="g-watch" name="set" open>
+        <summary><span>Streams to watch</span><em id="sumWatch"></em></summary>
+        <p class="muted">Streams you have open are always watched.</p>
+        <label class="field">Always watch these Twitch streamers<textarea id="alwaysTrack" rows="2" placeholder="kaicenat, ishowspeed, ohnepixel" spellcheck="false"></textarea></label>
+        <label class="row"><span>Watch the top streams of a game<small>Needs Twitch connected</small></span><input id="autoTop" type="checkbox" class="switch"></label>
+        <div data-needs="autoTop">
+          <label class="row"><span>Game</span><input id="topGame" type="text"></label>
+          <label class="row"><span>Number of streams</span><input id="topN" type="number" min="1" max="60"></label>
+          <label class="row"><span>Languages<small>Empty = all. For example: en, ru</small></span><input id="topLang" type="text" class="short"></label>
+          <div class="btns"><button id="refreshTop">Update the list now</button></div>
+          <p id="topMsg" class="msg" role="status"></p>
+        </div>
+      </details>
+
+      <details id="g-clip" name="set">
+        <summary><span>Twitch clips</span><em id="sumClip"></em></summary>
+        <div id="acct" class="note">Checking your Twitch account…</div>
+        <div id="twitchSetup">
+          <ol>
+            <li>Open the <a href="https://dev.twitch.tv/console/apps" target="_blank" rel="noopener">Twitch developer console</a> and register an app.</li>
+            <li>Paste this as the OAuth Redirect URL:<span class="copy"><code id="redirect"></code><button data-copy="redirect">Copy</button></span></li>
+            <li><label for="twitchClientId">Paste the app's Client ID here:</label><input id="twitchClientId" type="text" class="wide" placeholder="Client ID" spellcheck="false" autocomplete="off"></li>
+          </ol>
+        </div>
+        <div class="btns"><button id="connect" class="main">Connect Twitch</button><button id="testClip">Make a test clip</button></div>
+        <p id="clipMsg" class="msg" role="status"></p>
+        <label class="row"><span>Make clips automatically<small>When chat spikes on a live Twitch stream</small></span><input id="autoClip" type="checkbox" class="switch"></label>
+        <div data-needs="autoClip">
+          <fieldset><legend>Clip these moments</legend>
+            <label><input id="clipFunny" type="checkbox"> 😂 Funny</label>
+            <label><input id="clipHype" type="checkbox"> 🔥 Hype</label>
+            <label><input id="clipShock" type="checkbox"> 😱 Shock</label>
+            <label><input id="clipGeneral" type="checkbox"> 💬 Other</label>
+            <label><input id="clipAsk" type="checkbox"> 📎 Chat asks for a clip</label>
+          </fieldset>
+          <label class="row"><span>Clip length, seconds</span><input id="clipDuration" type="number" min="5" max="60"></label>
+          <label class="row"><span>Most clips per hour</span><input id="maxClipsPerHour" type="number" min="1" max="60"></label>
+          <label class="row"><span>Only spikes of at least ×<small>0 = all. Does not limit 📎 moments</small></span><input id="clipMinRatio" type="number" step="0.5" min="0" max="20"></label>
+        </div>
+      </details>
+
+      <details id="g-phone" name="set">
+        <summary><span>Phone alerts</span><em id="sumPhone"></em></summary>
+        <label class="row"><span>Send alerts to my phone<small>Through the free ntfy app</small></span><input id="phoneAlerts" type="checkbox" class="switch"></label>
+        <ol>
+          <li>Install <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> on your phone.</li>
+          <li>Tap + in the app and subscribe to this topic:<span class="copy"><input id="ntfyTopic" type="text" aria-label="ntfy topic" spellcheck="false" autocomplete="off"><button data-copy="ntfyTopic">Copy</button></span></li>
+        </ol>
+        <p class="muted">Anyone who knows the topic can read your alerts. Keep it private.</p>
+        <div class="btns"><button id="testPhone">Send a test alert</button></div>
+        <p id="phoneMsg" class="msg" role="status"></p>
+        <div data-needs="phoneAlerts">
+          <label class="row"><span>Daily report</span><input id="report" type="checkbox" class="switch"></label>
+          <label class="row" data-needs="report"><span>Report hour, 0–23</span><input id="reportHour" type="number" min="0" max="23"></label>
+        </div>
+        <label class="row"><span>Team mode<small>Same topic for everyone, each moment is clipped once</small></span><input id="teamMode" type="checkbox" class="switch"></label>
+      </details>
+
+      <details id="g-sens" name="set">
+        <summary><span>Sensitivity and sound</span><em id="sumSens"></em></summary>
+        <div class="seg" id="presets" role="group" aria-label="How many moments to catch">
+          <button data-p="few" aria-pressed="false">Only big</button><button data-p="mid" aria-pressed="false">Balanced</button><button data-p="many" aria-pressed="false">Catch more</button>
+        </div>
+        <label class="row"><span>Sound on a spike</span><input id="sound" type="checkbox" class="switch"></label>
+        <label class="row"><span>Show the graph on stream pages</span><input id="overlay" type="checkbox" class="switch"></label>
+        <details class="adv"><summary><span>Advanced</span></summary>
+          <label class="row"><span>Adjust to each channel<small>Learns how jumpy its chat is</small></span><input id="autoThreshold" type="checkbox" class="switch"></label>
+          <label class="row"><span>Times faster than normal</span><input id="multiplier" type="number" step="0.5" min="1.5" max="10"></label>
+          <label class="row"><span>Fewest messages in a window</span><input id="minMsgs" type="number" min="1" max="500"></label>
+          <label class="row"><span>“clip it” messages that count as a spike</span><input id="clipAskMin" type="number" min="2" max="50"></label>
+          <label class="row"><span>Window, seconds</span><input id="bucketSec" type="number" min="5" max="60"></label>
+          <label class="row"><span>Pause after a spike, seconds</span><input id="cooldownSec" type="number" min="5" max="600"></label>
+          <label class="row"><span>VOD links start earlier, seconds</span><input id="leadSec" type="number" min="0" max="120"></label>
+          <label class="row"><span>Custom chat selector<small>CSS, only if chat is not found</small></span><input id="extraSelector" type="text" placeholder="Optional" spellcheck="false"></label>
+        </details>
+      </details>
+    </section>
+  </main>
+
+  <footer><span>Made by <b>A.Gorevs</b></span><span id="saved" role="status"></span><span id="ver"></span></footer>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
