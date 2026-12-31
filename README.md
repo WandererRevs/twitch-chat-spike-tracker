@@ -110,6 +110,10 @@ The [editing setup guide](docs/editing-setup.md) has the install commands, a rea
 - Twitch and Kick can change their pages. If Kick or VOD chat is not found, set your own selector in **Settings → Sensitivity and sound → Advanced**.
 - This project is not affiliated with Twitch, Kick, ntfy or Anthropic.
 
+## Support
+
+The extension is free. If it saves you time, you can [support it on Ko-fi](https://ko-fi.com/wandererevs). Ideas and bug reports help just as much.
+
 ## Contact
 
 Questions, ideas or business: [vsbusiness@inbox.eu](mailto:vsbusiness@inbox.eu)
