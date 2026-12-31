@@ -1,4 +1,4 @@
-// VS Chat Spike Tracker — background worker
+// Twitch Chat Spike Tracker for Clips — background worker
 // Made by A.Gorevs · MIT License
 // - reads Twitch chat directly (anonymous, read-only IRC) for live channels
 // - moment type from chat text (funny / hype / shock / "clip it")

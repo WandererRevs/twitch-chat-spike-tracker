@@ -3,7 +3,7 @@
 
 Made by A.Gorevs - MIT License
 
-Input (any mix): a CSV exported from VS Chat Spike Tracker, clip links, video files, folders.
+Input (any mix): a CSV exported from Twitch Chat Spike Tracker for Clips, clip links, video files, folders.
     python analyze_clips.py vs-spikes-2026-12-31.csv --top 10
     python analyze_clips.py clips/ "https://clips.twitch.tv/SomeClip"
 

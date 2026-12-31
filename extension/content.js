@@ -1,4 +1,4 @@
-// VS Chat Spike Tracker — page script for twitch.tv and kick.com
+// Twitch Chat Spike Tracker for Clips — page script for twitch.tv and kick.com
 // Made by A.Gorevs · MIT License
 // Twitch live: the background worker reads the chat, this script only shows the graph.
 // Kick and Twitch VODs: messages are counted here, from the page.

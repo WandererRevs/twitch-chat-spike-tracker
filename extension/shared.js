@@ -1,4 +1,4 @@
-// VS Chat Spike Tracker — shared by the background worker, the page script and the popup
+// Twitch Chat Spike Tracker for Clips — shared by the background worker, the page script and the popup
 // Made by A.Gorevs · MIT License
 const DEFAULTS = {
   bucketSec: 10, multiplier: 3, minMsgs: 8, cooldownSec: 45, leadSec: 25, sound: true, overlay: true, extraSelector: "",

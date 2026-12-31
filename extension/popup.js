@@ -1,4 +1,4 @@
-// VS Chat Spike Tracker — popup
+// Twitch Chat Spike Tracker for Clips — popup
 // Made by A.Gorevs · MIT License
 const FIELDS = Object.keys(DEFAULTS);
 const PRESETS = {

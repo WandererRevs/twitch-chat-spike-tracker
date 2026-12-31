@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "VS Chat Spike Tracker",
-  "version": "1.5.0",
+  "name": "Twitch Chat Spike Tracker for Clips",
+  "version": "1.5.1",
   "description": "Catches chat spikes on Twitch and Kick: moment type, phone alerts, Twitch auto-clips, team mode. Made by A.Gorevs",
   "permissions": [
     "storage",
@@ -29,7 +29,7 @@
     }
   ],
   "action": {
-    "default_title": "VS Chat Spike Tracker",
+    "default_title": "Twitch Chat Spike Tracker for Clips",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

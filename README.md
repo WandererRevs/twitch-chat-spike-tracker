@@ -1,6 +1,6 @@
-# VS Chat Spike Tracker
+# Twitch Chat Spike Tracker for Clips
 
-A Chrome extension that notices when a Twitch or Kick chat suddenly goes wild, plus a Claude Code command that picks the best clips from what it caught.
+A free Chrome extension that notices when a Twitch or Kick chat suddenly goes wild, plus a Claude Code command that picks the best clips from what it caught.
 
 **Made by A.Gorevs**
 

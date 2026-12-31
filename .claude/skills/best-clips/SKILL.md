@@ -1,6 +1,6 @@
 ---
 name: best-clips
-description: Analyze stream clips and pick the ones with the best short-form potential (TikTok, Shorts, Reels). Use for a VS Chat Spike Tracker CSV, clip links, video files or a folder of clips, or when asked which clip to post or edit first.
+description: Analyze stream clips and pick the ones with the best short-form potential (TikTok, Shorts, Reels). Use for a Twitch Chat Spike Tracker for Clips CSV, clip links, video files or a folder of clips, or when asked which clip to post or edit first.
 argument-hint: "<tracker CSV | clip links | folder> [--top N]"
 ---
 
